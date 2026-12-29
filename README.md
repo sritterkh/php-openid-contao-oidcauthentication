@@ -29,7 +29,11 @@ FAPI 2.0), signed request objects, DPoP and mutual TLS each need one configurati
   (e.g. Keycloak's `access_token:realm_access.roles`). Fields are updated from claims at every login.
 - Contao's user checker (disabled, start/stop, login allowed) and two-factor authentication still apply; accounts
   created through OpenID Connect are never administrators.
-- RP-initiated logout: logging out of Contao also ends the session at the provider.
+- RP-initiated logout: logging out of Contao also ends the session at the provider. Back- and front-channel logout
+  work the other way round: when the session ends at the provider, the Contao login ends with its next request.
+- The backend module "OpenID Connect" (user accounts) lists the linked identities; deleting an entry unlinks it.
+- Password logins can be restricted per area (only for unlinked accounts, or not at all), with an emergency switch for
+  the time the provider is down.
 
 ## Installation
 
@@ -104,8 +108,43 @@ Register these URLs at the provider (`{provider}` is the key below `providers`):
 | Redirect URI | `/_oidcauthentication/frontend/{provider}/callback` | `/_oidcauthentication/backend/{provider}/callback` |
 | Post-logout redirect URI | `/_oidcauthentication/frontend/{provider}/logged-out` | `/_oidcauthentication/backend/{provider}/logged-out` |
 | Initiate login URI | `/_oidcauthentication/frontend/{provider}/initiate` | `/_oidcauthentication/backend/{provider}/initiate` |
+| Back-channel logout URI | `/_oidcauthentication/frontend/{provider}/backchannel-logout` | `/_oidcauthentication/backend/{provider}/backchannel-logout` |
+| Front-channel logout URI | `/_oidcauthentication/frontend/{provider}/frontchannel-logout` | `/_oidcauthentication/backend/{provider}/frontchannel-logout` |
+
+A logout reported to either URI ends the logins of that provider session in both areas, so a client used for the
+website and the backend needs only one of them. Back-channel logout is the better choice where the provider supports
+it. The logouts are kept in the cache pool of the Symfony bundle (`cache.app` by default). That pool lives below
+`var/cache` and is emptied by `cache:clear`, so name a pool that survives deployments in
+`sritterkh_openid.session_revocations.cache` (Redis, database).
 
 `vendor/bin/contao-console sritterkh:openid:assess` checks the connection and rates the security of the configuration.
+
+## Password logins
+
+Contao's own login form stays available. To make OpenID Connect the only way in:
+
+```yaml
+contao_oidcauthentication:
+    password_login:
+        frontend: allowed      # default
+        backend: unlinked      # only accounts without a linked identity, e.g. a local administrator
+    emergency_login: '%env(bool:OIDC_EMERGENCY_LOGIN)%'
+
+parameters:
+    env(OIDC_EMERGENCY_LOGIN): 'false'
+```
+
+`disabled` refuses every password login of the area; passkeys and two-factor authentication are not affected. Keep
+at least one way in that does not depend on the provider: an unlinked administrator with `unlinked`, or the
+emergency login. Setting `OIDC_EMERGENCY_LOGIN=true` (and clearing the cache if the container is compiled) allows
+password logins again while the provider is unavailable; each such login is logged as a warning. Refused members see
+the reason in the content element, backend users on the login page.
+
+## Linked identities
+
+*User accounts › OpenID Connect* lists the identities linked to members and backend users, with provider, subject and
+last login. Deleting an entry removes the link; the account stays, and the next login with that identity links or
+creates an account again as configured. Links of deleted members and users are removed with them.
 
 ## Login on the website
 

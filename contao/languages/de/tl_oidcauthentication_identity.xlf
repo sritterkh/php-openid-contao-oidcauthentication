@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.1">
+  <file datatype="php" original="contao/languages/en/tl_oidcauthentication_identity.php" source-language="en" target-language="de">
+    <body>
+      <trans-unit id="tl_oidcauthentication_identity.user_id.0">
+        <source>Account</source>
+        <target>Konto</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.context.0">
+        <source>Area</source>
+        <target>Bereich</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.provider.0">
+        <source>Provider</source>
+        <target>Anbieter</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.issuer.0">
+        <source>Issuer</source>
+        <target>Aussteller</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.subject.0">
+        <source>Subject</source>
+        <target>Subject</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.last_login.0">
+        <source>Last login</source>
+        <target>Letzte Anmeldung</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.tstamp.0">
+        <source>Changed</source>
+        <target>Geändert</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.contexts.frontend">
+        <source>Member</source>
+        <target>Mitglied</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.contexts.backend">
+        <source>Backend user</source>
+        <target>Backend-Benutzer</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.deleted">
+        <source>Deleted account (ID %s)</source>
+        <target>Gelöschtes Konto (ID %s)</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.delete.0">
+        <source>Unlink</source>
+        <target>Verknüpfung lösen</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.delete.1">
+        <source>Unlink identity ID %s; the account stays</source>
+        <target>Verknüpfung ID %s lösen; das Konto bleibt erhalten</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.show.0">
+        <source>Details</source>
+        <target>Details</target>
+      </trans-unit>
+      <trans-unit id="tl_oidcauthentication_identity.show.1">
+        <source>Show the details of identity ID %s</source>
+        <target>Details der Verknüpfung ID %s anzeigen</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

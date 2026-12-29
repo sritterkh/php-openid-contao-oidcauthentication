@@ -52,7 +52,8 @@
         "sritterkh/oauth-test-kit": "self.version"
     },
     "conflict": {
-        "contao/manager-plugin": "<2.13 || >=3.0"
+        "contao/manager-plugin": "<2.13 || >=3.0",
+        "symfony/translation-contracts": "<3.5"
     },
     "minimum-stability": "stable",
     "autoload": {

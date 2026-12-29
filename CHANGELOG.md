@@ -16,4 +16,10 @@ All notable changes to `sritterkh/contao-oidcauthentication` are documented in t
   synchronisation and fields from claim references; accounts created here are never administrators.
 - A button per provider on the backend login page and the content element "OpenID Connect login" for the website.
 - RP-initiated logout from the Contao logout of both firewalls.
+- Back- and front-channel logout: routes per firewall; a logout reported by the provider ends the logins of that
+  provider session in both areas with their next request. Routes the provider calls skip Contao's request token check.
+- Backend module "OpenID Connect" (user accounts): the linked identities with account, area, provider, subject and
+  last login; deleting an entry unlinks the identity. Links are removed when their member or user is deleted.
+- Password login policy per area (`password_login`: `allowed`, `unlinked`, `disabled`) with an emergency switch
+  (`emergency_login`, e.g. from an environment variable) that allows password logins while the provider is down.
 - Messages in English and German.

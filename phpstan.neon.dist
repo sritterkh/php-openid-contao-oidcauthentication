@@ -21,8 +21,13 @@ parameters:
             identifier: offsetAccess.notFound
             paths:
                 - tests/*
-        # Contao's data container arrays live in $GLOBALS.
+        # Contao's data container arrays and module registry live in $GLOBALS.
         -
             identifier: offsetAccess.nonOffsetAccessible
+            paths:
+                - contao/dca/*
+                - contao/config/*
+        -
+            identifier: offsetAccess.notFound
             paths:
                 - contao/dca/*

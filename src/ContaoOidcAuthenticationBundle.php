@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Sritterkh\ContaoOidcAuthentication;
 
 use Sritterkh\ContaoOidcAuthentication\Configuration\ContaoProviders;
+use Sritterkh\ContaoOidcAuthentication\Security\PasswordLoginPolicy;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -26,6 +27,8 @@ use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
  */
 final class ContaoOidcAuthenticationBundle extends AbstractBundle
 {
+    private const array PASSWORD_POLICIES = [PasswordLoginPolicy::ALLOWED, PasswordLoginPolicy::UNLINKED, PasswordLoginPolicy::DISABLED];
+
     protected string $extensionAlias = 'contao_oidcauthentication';
 
     public function configure(DefinitionConfigurator $definition): void
@@ -39,6 +42,19 @@ final class ContaoOidcAuthenticationBundle extends AbstractBundle
         foreach (['frontend' => true, 'backend' => false] as $context => $create) {
             self::context($providers->children()->arrayNode($context)->addDefaultsIfNotSet(), $create);
         }
+        $root->children()
+            ->arrayNode('password_login')
+                ->info('Contao\'s password login: "allowed", "unlinked" (only accounts without a linked identity) or "disabled".')
+                ->addDefaultsIfNotSet()
+                ->children()
+                    ->enumNode('frontend')->values(self::PASSWORD_POLICIES)->defaultValue(PasswordLoginPolicy::ALLOWED)->end()
+                    ->enumNode('backend')->values(self::PASSWORD_POLICIES)->defaultValue(PasswordLoginPolicy::ALLOWED)->end()
+                ->end()
+            ->end()
+            ->booleanNode('emergency_login')
+                ->info('Allows password logins despite "password_login", e.g. while the provider is down: \'%env(bool:OIDC_EMERGENCY_LOGIN)%\'.')
+                ->defaultFalse()
+            ->end();
     }
 
     /**
@@ -47,7 +63,12 @@ final class ContaoOidcAuthenticationBundle extends AbstractBundle
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
         $container->import('../config/services.php');
-        $container->services()->get(ContaoProviders::class)->arg('$config', \is_array($config['providers'] ?? null) ? $config['providers'] : []);
+        $services = $container->services();
+        $services->get(ContaoProviders::class)->arg('$config', \is_array($config['providers'] ?? null) ? $config['providers'] : []);
+        // the emergency login may be an environment variable, resolved at runtime
+        $services->get(PasswordLoginPolicy::class)
+            ->arg('$policies', \is_array($config['password_login'] ?? null) ? $config['password_login'] : [])
+            ->arg('$emergencyLogin', $config['emergency_login'] ?? false);
     }
 
     private static function context(ArrayNodeDefinition $node, bool $create): void

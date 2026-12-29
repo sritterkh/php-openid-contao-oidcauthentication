@@ -14,6 +14,10 @@
                 <source>Signing in with this login provider is not possible here.</source>
                 <target>Die Anmeldung mit diesem Login-Anbieter ist hier nicht möglich.</target>
             </trans-unit>
+            <trans-unit id="4">
+                <source>Please sign in with your login provider.</source>
+                <target>Bitte melden Sie sich über Ihren Login-Anbieter an.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
