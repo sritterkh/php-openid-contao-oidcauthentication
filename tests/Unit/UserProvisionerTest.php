@@ -30,7 +30,7 @@ final class UserProvisionerTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        $this->db = DriverManager::getConnection(['driver' => 'sqlite3', 'memory' => true]);
         foreach (['tl_member' => 'firstname TEXT DEFAULT \'\', lastname TEXT DEFAULT \'\', city TEXT DEFAULT \'\', login TEXT DEFAULT \'\'', 'tl_user' => 'name TEXT DEFAULT \'\', admin INTEGER DEFAULT 0'] as $table => $columns) {
             $this->db->executeStatement("CREATE TABLE $table (id INTEGER PRIMARY KEY AUTOINCREMENT, tstamp INTEGER DEFAULT 0, dateAdded INTEGER DEFAULT 0, username TEXT, password TEXT DEFAULT '', email TEXT DEFAULT '', \"groups\" BLOB, disable TEXT DEFAULT '', $columns)");
         }
