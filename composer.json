@@ -31,8 +31,8 @@
         "php": ">=8.4",
         "contao/core-bundle": "^5.7 || ^6.0",
         "doctrine/dbal": "^3.7 || ^4.3",
-        "sritterkh/integration-kit": "self.version",
-        "sritterkh/symfony-bundle": "self.version",
+        "sritterkh/integration-kit": "^1.2",
+        "sritterkh/symfony-bundle": "^1.2",
         "symfony/config": "^7.4 || ^8.0",
         "symfony/dependency-injection": "^7.4 || ^8.0",
         "symfony/event-dispatcher": "^7.4 || ^8.0",
@@ -49,7 +49,7 @@
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpunit/phpunit": "^12.5 || ^13.5",
-        "sritterkh/oauth-test-kit": "self.version"
+        "sritterkh/oauth-test-kit": "^1.1"
     },
     "conflict": {
         "contao/manager-plugin": "<2.13 || >=3.0",
@@ -67,7 +67,10 @@
         }
     },
     "extra": {
-        "contao-manager-plugin": "Sritterkh\\ContaoOidcAuthentication\\ContaoManager\\Plugin"
+        "contao-manager-plugin": "Sritterkh\\ContaoOidcAuthentication\\ContaoManager\\Plugin",
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
     },
     "config": {
         "allow-plugins": {
