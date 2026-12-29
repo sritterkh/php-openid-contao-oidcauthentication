@@ -1,0 +1,15 @@
+{% extends '@Contao/content_element/_base.html.twig' %}
+{% trans_default_domain 'contao_default' %}
+
+{% block content %}
+    {% if error %}
+        <p class="error">{{ error|trans(error_data, 'security') }}</p>
+    {% endif %}
+    {% if providers %}
+        <ul class="oidcauthentication-providers">
+            {% for provider in providers %}
+                <li><a class="button oidcauthentication-provider oidcauthentication-provider--{{ provider.identifier }}" href="{{ provider.url }}" rel="nofollow">{{ 'MSC.oidcauthentication_sign_in_with'|trans([provider.title]) }}</a></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

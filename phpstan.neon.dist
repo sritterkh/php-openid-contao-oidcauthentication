@@ -1,0 +1,28 @@
+# Analysed in the isolated installation of the package (composer install in this directory): Contao and its global
+# functions are not part of the installation of the monorepository.
+parameters:
+    level: max
+    paths:
+        - src
+        - config
+        - contao
+        - tests
+    tmpDir: .phpstan
+    checkUninitializedProperties: true
+    checkBenevolentUnionTypes: true
+    reportPossiblyNonexistentGeneralArrayOffset: true
+    reportPossiblyNonexistentConstantArrayOffset: true
+    reportAnyTypeWideningInVarTag: true
+    checkMissingCallableSignature: true
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # Tests access offsets of fixtures whose structure is known.
+        -
+            identifier: offsetAccess.notFound
+            paths:
+                - tests/*
+        # Contao's data container arrays live in $GLOBALS.
+        -
+            identifier: offsetAccess.nonOffsetAccessible
+            paths:
+                - contao/dca/*

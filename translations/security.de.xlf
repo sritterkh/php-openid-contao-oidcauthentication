@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="file.ext">
+        <body>
+            <trans-unit id="1">
+                <source>Your account at the login provider does not have access.</source>
+                <target>Ihr Konto beim Login-Anbieter hat keinen Zugang.</target>
+            </trans-unit>
+            <trans-unit id="2">
+                <source>Your account at the login provider is not linked to an account here.</source>
+                <target>Ihr Konto beim Login-Anbieter ist mit keinem Konto hier verknüpft.</target>
+            </trans-unit>
+            <trans-unit id="3">
+                <source>Signing in with this login provider is not possible here.</source>
+                <target>Die Anmeldung mit diesem Login-Anbieter ist hier nicht möglich.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

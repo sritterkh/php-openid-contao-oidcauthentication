@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.1">
+  <file datatype="php" original="contao/languages/en/default.php" source-language="en">
+    <body>
+      <trans-unit id="CTE.oidcauthentication_login.0">
+        <source>OpenID Connect login</source>
+      </trans-unit>
+      <trans-unit id="CTE.oidcauthentication_login.1">
+        <source>Buttons to sign in with the OpenID Connect providers enabled for members.</source>
+      </trans-unit>
+      <trans-unit id="MSC.oidcauthentication_sign_in_with">
+        <source>Sign in with %s</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

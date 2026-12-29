@@ -1,0 +1,84 @@
+{
+    "name": "sritterkh/contao-oidcauthentication",
+    "description": "OpenID Connect login for Contao: members and backend users, secure by default, with pushed authorization requests, security profiles, several providers, provisioning and RP-initiated logout.",
+    "license": "MIT",
+    "type": "contao-bundle",
+    "keywords": [
+        "contao",
+        "authentication",
+        "openid-connect",
+        "oidc",
+        "oauth2",
+        "sso",
+        "single-sign-on",
+        "keycloak",
+        "entra-id"
+    ],
+    "authors": [
+        {
+            "name": "Steffen Ritter",
+            "homepage": "https://github.com/sritterkh"
+        }
+    ],
+    "homepage": "https://github.com/sritterkh/php-openid",
+    "support": {
+        "issues": "https://github.com/sritterkh/php-openid/issues",
+        "source": "https://github.com/sritterkh/php-openid",
+        "docs": "https://github.com/sritterkh/php-openid/tree/main/packages/contao-oidcauthentication#readme",
+        "security": "https://github.com/sritterkh/php-openid/security/policy"
+    },
+    "require": {
+        "php": ">=8.4",
+        "contao/core-bundle": "^5.7 || ^6.0",
+        "doctrine/dbal": "^3.7 || ^4.3",
+        "sritterkh/integration-kit": "self.version",
+        "sritterkh/symfony-bundle": "self.version",
+        "symfony/config": "^7.4 || ^8.0",
+        "symfony/dependency-injection": "^7.4 || ^8.0",
+        "symfony/event-dispatcher": "^7.4 || ^8.0",
+        "symfony/http-foundation": "^7.4 || ^8.0",
+        "symfony/http-kernel": "^7.4 || ^8.0",
+        "symfony/routing": "^7.4 || ^8.0",
+        "symfony/security-core": "^7.4 || ^8.0",
+        "symfony/security-http": "^7.4 || ^8.0"
+    },
+    "require-dev": {
+        "contao/manager-plugin": "^2.13",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^12.5 || ^13.5",
+        "sritterkh/oauth-test-kit": "self.version"
+    },
+    "conflict": {
+        "contao/manager-plugin": "<2.13 || >=3.0"
+    },
+    "minimum-stability": "stable",
+    "autoload": {
+        "psr-4": {
+            "Sritterkh\\ContaoOidcAuthentication\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sritterkh\\ContaoOidcAuthentication\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "contao-manager-plugin": "Sritterkh\\ContaoOidcAuthentication\\ContaoManager\\Plugin"
+    },
+    "config": {
+        "allow-plugins": {
+            "contao-components/installer": false,
+            "contao/manager-plugin": true,
+            "php-http/discovery": false,
+            "phpstan/extension-installer": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "phpstan": "phpstan analyse --memory-limit=1G",
+        "test": "phpunit"
+    }
+}
