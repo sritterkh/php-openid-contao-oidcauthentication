@@ -1,6 +1,6 @@
 # OpenID Connect for Contao
 
-**OpenID Connect login for Contao 5.7 and 6: members and backend users, secure by default.**
+OpenID Connect login for members and backend users in Contao 5.7 and 6.
 
 [![CI](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -8,8 +8,8 @@
 Part of [php-openid](https://github.com/sritterkh/php-openid). Built on the Symfony bundle
 [`sritterkh/symfony-bundle`](https://github.com/sritterkh/php-openid-symfony-bundle) and
 [`sritterkh/openid-connect`](https://github.com/sritterkh/php-openid-openid-connect): PKCE, issuer identification
-(RFC 9207), pushed authorization requests and complete ID token validation are always on; security profiles
-(OAuth 2.1, FAPI 2.0), signed request objects, DPoP and mutual TLS are a line of configuration away.
+(RFC 9207), pushed authorization requests and full ID token validation are always on. Security profiles (OAuth 2.1,
+FAPI 2.0), signed request objects, DPoP and mutual TLS each need one configuration entry.
 
 > [!WARNING]
 > Under development, not yet released.
@@ -20,16 +20,16 @@ Part of [php-openid](https://github.com/sritterkh/php-openid). Built on the Symf
 
 ## Features
 
-- Login for **members** (website) and **backend users**, with several providers.
-- A button per provider on the **backend login page**, next to passkeys, and the content element
+- Login for members (website) and backend users, with several providers.
+- A button per provider on the backend login page, next to passkeys, and the content element
   **OpenID Connect login** for the website.
 - Accounts linked by issuer and subject; created at the first login or only linked; optionally linked by verified
   e-mail address.
-- **Access conditions** and **group mapping** on claims — also from the UserInfo response or the access token, e.g.
-  Keycloak's `access_token:realm_access.roles`; fields from claims at every login.
+- Access conditions and group mapping on claims, which can also come from the UserInfo response or the access token
+  (e.g. Keycloak's `access_token:realm_access.roles`). Fields are updated from claims at every login.
 - Contao's user checker (disabled, start/stop, login allowed) and two-factor authentication still apply; accounts
   created through OpenID Connect are never administrators.
-- **RP-initiated logout**: logging out of Contao ends the session at the provider.
+- RP-initiated logout: logging out of Contao also ends the session at the provider.
 
 ## Installation
 
@@ -43,8 +43,9 @@ The Contao Manager plugin registers the bundles and routes and adds the authenti
 
 ## Configuration
 
-In `config/config.yaml`: the provider — the protocol part, see [`sritterkh/symfony-bundle`](https://github.com/sritterkh/php-openid-symfony-bundle) —
-and how members and backend users sign in with it:
+`config/config.yaml` holds the provider (the protocol part, see
+[`sritterkh/symfony-bundle`](https://github.com/sritterkh/php-openid-symfony-bundle)) and how members and backend users
+sign in with it:
 
 ```yaml
 sritterkh_openid:
