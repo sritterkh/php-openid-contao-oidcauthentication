@@ -4,6 +4,15 @@ All notable changes to `sritterkh/contao-oidcauthentication` are documented in t
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- `contao-console sritterkh:openid:assess` failed because it looked for routes Contao doesn't load; it now lists the
+  URLs to register for the website and the backend.
+- Keys and passphrases given as values (e.g. from `%env()%`) also work in `extensions.jar`, `extensions.dpop` and
+  `openid_connect.id_token_decryption`.
+
 ## [1.2.0] - 2026-12-29
 
 First release.
