@@ -116,6 +116,30 @@ it. The logouts are kept in the cache pool of the Symfony bundle (`cache.app` by
 
 `vendor/bin/contao-console sritterkh:openid:assess` checks the connection and rates the security of the configuration.
 
+## Protocol options
+
+The providers below `sritterkh_openid.providers` take the array schema of `sritterkh/openid-connect`. Redirect and
+post-logout URIs are set by the bundle; secrets and keys from `%env()%` can be given as values.
+
+| Feature | Configuration below `sritterkh_openid.providers.<id>` |
+|---|---|
+| Client authentication | `client.authentication.method`: `auto` (the default when a `secret` or `key` is given), `client_secret_basic`, `client_secret_post`, `client_secret_jwt`, `private_key_jwt` (with `key`, `key_passphrase`, `algorithm`), `tls_client_auth`, `self_signed_tls_client_auth`, `none` |
+| Mutual TLS (client certificate, certificate-bound tokens) | `extensions.mtls`: `certificate` and `key` (paths), `passphrase` |
+| Pushed authorization requests | used when the provider offers them; `settings.require_pushed_authorization_requests: true` makes them mandatory |
+| Signed request objects | `extensions.jar`: `key`, `key_passphrase`, `algorithm`; `by_reference: true` passes them by reference |
+| DPoP | `extensions.dpop`: `required` (default `true`), `key`, `algorithm` |
+| Issuer identification (RFC 9207) | automatic; `settings.require_issuer_parameter: true` also requires it from providers that don't advertise it |
+| Security profiles | `profiles`: `oauth21`, `fapi2-security`, `legacy`; the baseline (RFC 9700) is always active |
+| Encrypted ID tokens and UserInfo | `openid_connect.id_token_decryption`: `key`, `key_passphrase`, `algorithms`, `content_algorithms` |
+| UserInfo | `openid_connect.fetch_userinfo` (default `true`) |
+| Authentication age | `openid_connect.default_max_age`, `openid_connect.require_auth_time` |
+| Request objects by reference | served on `/_oidcauthentication/{frontend\|backend}/{provider}/request-object/{id}`, register both as `request_uris` |
+| Sign-up at the provider | link to `/_oidcauthentication/frontend/{provider}/login?register=1` |
+| Response mode `form_post` | the callback routes accept cross-site POSTs without a Contao request token |
+| Logout at the provider | on by default; `logout_at_provider: false` turns it off for a provider |
+
+All features with their specifications and conformance tests: [features](https://sritterkh.github.io/php-openid/features/).
+
 ## Password logins
 
 Contao's own login form stays available. To make OpenID Connect the only way in:
