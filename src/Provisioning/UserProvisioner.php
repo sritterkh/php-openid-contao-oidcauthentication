@@ -84,7 +84,7 @@ final readonly class UserProvisioner
                 'username' => $username,
                 // A random, never disclosed password: the account is used through OpenID Connect.
                 'password' => password_hash(bin2hex(random_bytes(32)), \PASSWORD_DEFAULT),
-                'groups' => serialize(array_map(strval(...), array_values(array_unique([...$options->groups, ...$options->mappedGroups($claims)])))),
+                'groups' => serialize(\array_map(\strval(...), array_values(array_unique([...$options->groups, ...$options->mappedGroups($claims)])))),
             ] + $this->fields($claims, $options);
             // "admin" is left at its default (no administrator); Contao 5 stores flags as char(1), Contao 6 as TINYINT.
             if ($context === Context::Frontend) {
@@ -119,7 +119,7 @@ final readonly class UserProvisioner
         $sortedCurrent = $current;
         sort($sortedCurrent);
         if ($groups !== $sortedCurrent) {
-            $changes['groups'] = serialize(array_map(strval(...), $groups));
+            $changes['groups'] = serialize(\array_map(\strval(...), $groups));
         }
 
         if ($changes !== []) {
@@ -218,7 +218,7 @@ final readonly class UserProvisioner
     {
         $groups = \is_string($value) && $value !== '' ? @unserialize($value, ['allowed_classes' => false]) : [];
 
-        return \is_array($groups) ? array_values(array_filter(array_map(intval(...), array_filter($groups, is_numeric(...))), static fn(int $group): bool => $group > 0)) : [];
+        return \is_array($groups) ? array_values(array_filter(\array_map(\intval(...), array_filter($groups, is_numeric(...))), static fn(int $group): bool => $group > 0)) : [];
     }
 
     /**

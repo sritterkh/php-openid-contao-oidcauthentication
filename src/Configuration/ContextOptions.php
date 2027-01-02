@@ -64,8 +64,8 @@ final readonly class ContextOptions
             $groupMapping[] = ['claim' => $rule['claim'], 'value' => \is_bool($rule['value']) ? ($rule['value'] ? 'true' : 'false') : (string) $rule['value'], 'group' => (int) $rule['group']];
         }
         $fields = $config['fields'] ?? null;
-        $fields = \is_array($fields) && $fields !== [] ? array_filter($fields, is_string(...)) : ($context === Context::Frontend ? self::DEFAULT_MEMBER_FIELDS : self::DEFAULT_USER_FIELDS);
-        $groups = \is_array($config['groups'] ?? null) ? array_values(array_map(intval(...), array_filter($config['groups'], is_numeric(...)))) : [];
+        $fields = \is_array($fields) && $fields !== [] ? array_filter($fields, \is_string(...)) : ($context === Context::Frontend ? self::DEFAULT_MEMBER_FIELDS : self::DEFAULT_USER_FIELDS);
+        $groups = \is_array($config['groups'] ?? null) ? array_values(\array_map(\intval(...), array_filter($config['groups'], is_numeric(...)))) : [];
 
         /** @var array<string, string> $fields */
         return new self(
@@ -106,7 +106,7 @@ final readonly class ContextOptions
      */
     public function managedGroups(): array
     {
-        return array_values(array_unique(array_map(static fn(array $rule): int => $rule['group'], $this->groupMapping)));
+        return array_values(array_unique(\array_map(static fn(array $rule): int => $rule['group'], $this->groupMapping)));
     }
 
     /**
@@ -120,6 +120,6 @@ final readonly class ContextOptions
             return [];
         }
 
-        return [...$this->access->references(), ...array_map(static fn(array $rule): string => $rule['claim'], $this->groupMapping), ...array_values($this->fields), $this->usernameClaim];
+        return [...$this->access->references(), ...\array_map(static fn(array $rule): string => $rule['claim'], $this->groupMapping), ...array_values($this->fields), $this->usernameClaim];
     }
 }

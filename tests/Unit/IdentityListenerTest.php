@@ -49,7 +49,7 @@ final class IdentityListenerTest extends TestCase
     {
         $this->listener->memberDeleted($this->dataContainer(1));
 
-        self::assertSame([['backend', 1], ['frontend', 2]], array_map(
+        self::assertSame([['backend', 1], ['frontend', 2]], \array_map(
             static fn(array $row): array => [$row['context'], (int) (is_numeric($row['user_id']) ? $row['user_id'] : 0)],
             $this->db->fetchAllAssociative('SELECT context, user_id FROM tl_oidcauthentication_identity ORDER BY context, user_id'),
         ));

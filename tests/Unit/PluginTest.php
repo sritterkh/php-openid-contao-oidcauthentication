@@ -57,7 +57,7 @@ final class PluginTest extends TestCase
     {
         $bundles = new Plugin()->getBundles(self::createStub(ParserInterface::class));
 
-        self::assertSame([SritterkhOpenIdBundle::class, ContaoOidcAuthenticationBundle::class], array_map(static fn($config): string => $config->getName(), $bundles));
+        self::assertSame([SritterkhOpenIdBundle::class, ContaoOidcAuthenticationBundle::class], \array_map(static fn($config): string => $config->getName(), $bundles));
     }
 
     /**
